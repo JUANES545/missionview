@@ -29,7 +29,7 @@ https://github.com/user-attachments/assets/627da42d-1a03-423f-9ac1-ff43775065bd
 
 #### App Exposé and window closure
 
-View one app’s windows and close one without leaving the overview.
+View one app’s windows and request a normal close.
 
 https://github.com/user-attachments/assets/7a3c89df-ee03-4988-be66-ea27a6db4b4a
 
@@ -63,7 +63,7 @@ https://github.com/user-attachments/assets/61afaa3a-7b5c-4150-ba7d-8c8e79cfa01c
 
 #### Restore a minimized window
 
-Select a window from the App Exposé shelf to bring it back.
+Select a window from the minimized shelf to restore it.
 
 https://github.com/user-attachments/assets/4e6aa265-d1ed-409e-86bf-59e7bbbac960
 
