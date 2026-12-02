@@ -10,6 +10,65 @@ Download **MissionView Setup** from [Releases](https://github.com/JUANES545/miss
 
 Press `Win+W` to open the overview. Click a window to switch to it, or press `Escape` to return.
 
+## Animated walkthroughs
+
+### Overview and window switching
+
+Browse previews with the keyboard, then switch to an open window.
+
+https://github.com/user-attachments/assets/f5e6dfb9-f18e-4013-a5e5-19147b8f3fc2
+
+<details>
+<summary>Find and manage windows</summary>
+
+#### Search and held preview
+
+Filter the overview, then clear the search and hold `Space` to enlarge a preview.
+
+https://github.com/user-attachments/assets/627da42d-1a03-423f-9ac1-ff43775065bd
+
+#### App Exposé and window closure
+
+View one app’s windows and close one without leaving the overview.
+
+https://github.com/user-attachments/assets/7a3c89df-ee03-4988-be66-ea27a6db4b4a
+
+</details>
+
+<details>
+<summary>Follow changes and move windows</summary>
+
+#### Live window updates
+
+Watch previews come and go as windows open and close.
+
+https://github.com/user-attachments/assets/d25b3af0-6519-422d-b234-bcc726be80e6
+
+#### Move a window between displays
+
+Drag a preview to the other display to move the window.
+
+https://github.com/user-attachments/assets/1295d4da-b01c-4ee6-80bc-692c0d8a4f05
+
+</details>
+
+<details>
+<summary>Switch during a file drag or restore a window</summary>
+
+#### File drag switching (experimental)
+
+The clip uses a configured `Win+F12` overview shortcut to switch windows while holding a file.
+
+https://github.com/user-attachments/assets/61afaa3a-7b5c-4150-ba7d-8c8e79cfa01c
+
+#### Restore a minimized window
+
+Select a window from the App Exposé shelf to bring it back.
+
+https://github.com/user-attachments/assets/4e6aa265-d1ed-409e-86bf-59e7bbbac960
+
+</details>
+
 ## Working with windows
 
 - **Search:** Type a title or app name after the overview settles. Some apps only expose a title. Matches keep their positions. Clear the search to use the held preview.
