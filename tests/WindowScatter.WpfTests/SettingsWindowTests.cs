@@ -8,6 +8,8 @@ using System.Windows.Threading;
 using WindowScatter;
 using Xunit;
 
+// WindowChrome attaches handlers through shared WPF property descriptors.
+[Collection("Settings window")]
 public sealed class SettingsWindowTests
 {
     [Theory]
@@ -24,7 +26,7 @@ public sealed class SettingsWindowTests
                 var recorder = Descendants(window).OfType<Button>().Single(b =>
                     AutomationProperties.GetAutomationId(b) == (appExpose ? "App Exposé shortcut" : "Overview shortcut"));
                 var generic = Descendants(window).OfType<TextBlock>().Where(t => Equals(t.Tag, "ShortcutPreview") && t.Visibility == Visibility.Visible);
-                Assert.Equal("Uses this shortcut for MissionView while it is running.", Assert.Single(generic).Text);
+                Assert.Equal("Uses this shortcut for Amon View while it is running.", Assert.Single(generic).Text);
                 recorder.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent));
                 Assert.DoesNotContain(Descendants(window).OfType<TextBlock>(), t => Equals(t.Tag, "ShortcutPreview") && t.Visibility == Visibility.Visible);
                 window.RecordVirtualKey(0x5B, 8, true);
@@ -35,7 +37,7 @@ public sealed class SettingsWindowTests
                 Assert.Equal("Win+F12", source.Hotkey);
                 Assert.Null(source.AppExposeHotkey);
                 Assert.Contains(Descendants(window).OfType<TextBlock>(), t => t.Text.StartsWith("Settings were not applied."));
-                Assert.Equal("Uses this shortcut for MissionView while it is running.",
+                Assert.Equal("Uses this shortcut for Amon View while it is running.",
                     Assert.Single(Descendants(window).OfType<TextBlock>(), t => Equals(t.Tag, "ShortcutPreview") && t.Visibility == Visibility.Visible).Text);
                 Assert.Equal("Win+F12", source.Hotkey);
             }
@@ -90,7 +92,7 @@ public sealed class SettingsWindowTests
                 Assert.Equal("Ctrl+F24", Button(window, "Ctrl+F24").Content);
                 Assert.Contains(Descendants(window).OfType<TextBlock>(), text =>
                     text.Visibility == Visibility.Visible &&
-                    text.Text == "Replaces the Windows switcher (left Alt+Tab) while MissionView is running.");
+                    text.Text == "Replaces the Windows switcher (left Alt+Tab) while Amon View is running.");
                 Assert.Equal("Alt+Tab", source.Hotkey);
                 Assert.NotNull(saved);
                 Assert.Equal("Alt+Tab", saved.Hotkey);

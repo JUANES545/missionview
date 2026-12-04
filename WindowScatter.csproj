@@ -4,8 +4,8 @@
     <OutputType>WinExe</OutputType>
     <AssemblyName>MissionView</AssemblyName>
     <RootNamespace>WindowScatter</RootNamespace>
-    <Title>MissionView</Title>
-    <Product>MissionView</Product>
+    <Title>Amon View</Title>
+    <Product>Amon View</Product>
     <Description>A Mission Control-style window overview for Windows.</Description>
     <TargetFramework>net10.0-windows10.0.26100.0</TargetFramework>
     <Nullable>enable</Nullable>

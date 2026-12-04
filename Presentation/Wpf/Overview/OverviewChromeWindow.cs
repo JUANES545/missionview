@@ -33,7 +33,7 @@ namespace WindowScatter
         public OverviewChromeWindow(Window owner, UIElement content)
         {
             overviewHost = owner;
-            Title = "MissionView controls";
+            Title = "Amon View controls";
             WindowStyle = WindowStyle.None;
             ResizeMode = ResizeMode.NoResize;
             AllowsTransparency = true;

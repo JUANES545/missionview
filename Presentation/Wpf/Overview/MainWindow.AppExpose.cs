@@ -18,7 +18,7 @@ namespace WindowScatter
             if (hookID == IntPtr.Zero)
             {
                 Dispatcher.BeginInvoke(new Action(() => ReportShortcutError(
-                    "Windows could not initialize the overview keyboard handler. Use the tray controls and restart MissionView.")));
+                    "Windows could not initialize the overview keyboard handler. Use the tray controls and restart Amon View.")));
                 return;
             }
             overviewHotkeys = new OverviewHotkeys(
@@ -58,7 +58,7 @@ namespace WindowScatter
         {
             if (isClosing) return;
             System.Diagnostics.Trace.TraceWarning(error);
-            MessageBox.Show(this, error, "MissionView", MessageBoxButton.OK, MessageBoxImage.Warning);
+            MessageBox.Show(this, error, "Amon View", MessageBoxButton.OK, MessageBoxImage.Warning);
         }
 
         private async System.Threading.Tasks.Task ToggleAppExposeAsync(WindowActivationTarget foreground,
@@ -89,7 +89,7 @@ namespace WindowScatter
             {
                 System.Diagnostics.Trace.TraceWarning($"App Expose could not identify the window under the pointer: {ex}");
                 MessageBox.Show(this, $"App Expose could not identify the window under the pointer.\n{ex.Message}",
-                    "MissionView", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    "Amon View", MessageBoxButton.OK, MessageBoxImage.Warning);
             }
         }
 

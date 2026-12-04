@@ -4,29 +4,27 @@ param()
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Drawing
 $sizes = @(16, 20, 24, 32, 48, 64, 128, 256)
-$frames = foreach ($size in $sizes) {
-    $bitmap = [Drawing.Bitmap]::new($size, $size)
-    $graphics = [Drawing.Graphics]::FromImage($bitmap)
-    $brush = [Drawing.SolidBrush]::new([Drawing.ColorTranslator]::FromHtml('#7DDB9B'))
-    $memory = [IO.MemoryStream]::new()
-    try {
-        $graphics.Clear([Drawing.ColorTranslator]::FromHtml('#202522'))
-        foreach ($pane in @(@(2, 3, 10, 21), @(13, 3, 22, 10), @(13, 13, 22, 21))) {
-            # Snap each edge to the pixel grid for the small tray sizes.
-            $left = [int][Math]::Round($pane[0] * $size / 24)
-            $top = [int][Math]::Round($pane[1] * $size / 24)
-            $right = [int][Math]::Round($pane[2] * $size / 24)
-            $bottom = [int][Math]::Round($pane[3] * $size / 24)
-            $graphics.FillRectangle($brush, $left, $top, ($right - $left), ($bottom - $top))
+$source = [Drawing.Image]::FromFile((Join-Path $PSScriptRoot 'amon-view.png'))
+try {
+    $frames = foreach ($size in $sizes) {
+        $bitmap = [Drawing.Bitmap]::new($size, $size, [Drawing.Imaging.PixelFormat]::Format32bppArgb)
+        $graphics = [Drawing.Graphics]::FromImage($bitmap)
+        $memory = [IO.MemoryStream]::new()
+        try {
+            $graphics.CompositingMode = [Drawing.Drawing2D.CompositingMode]::SourceCopy
+            $graphics.InterpolationMode = [Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic
+            $graphics.PixelOffsetMode = [Drawing.Drawing2D.PixelOffsetMode]::HighQuality
+            $graphics.DrawImage($source, 0, 0, $size, $size)
+            $bitmap.Save($memory, [Drawing.Imaging.ImageFormat]::Png)
+            [pscustomobject]@{ Size = $size; Bytes = $memory.ToArray() }
+        } finally {
+            $memory.Dispose()
+            $graphics.Dispose()
+            $bitmap.Dispose()
         }
-        $bitmap.Save($memory, [Drawing.Imaging.ImageFormat]::Png)
-        [pscustomobject]@{ Size = $size; Bytes = $memory.ToArray() }
-    } finally {
-        $memory.Dispose()
-        $brush.Dispose()
-        $graphics.Dispose()
-        $bitmap.Dispose()
     }
+} finally {
+    $source.Dispose()
 }
 
 $stream = [IO.MemoryStream]::new()

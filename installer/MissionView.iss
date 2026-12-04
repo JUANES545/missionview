@@ -10,13 +10,13 @@
 
 [Setup]
 AppId={{E983258E-4F39-4514-96FD-BCC8D270BAAF}
-AppName=MissionView
+AppName=Amon View
 AppVersion={#AppVersion}
 VersionInfoVersion={#AppVersion}.0
-AppPublisher=MissionView contributors
+AppPublisher=Amon View contributors
 AppPublisherURL=https://github.com/JUANES545/missionview
 DefaultDirName={localappdata}\Programs\MissionView
-DefaultGroupName=MissionView
+DefaultGroupName=Amon View
 DisableDirPage=no
 PrivilegesRequired=lowest
 ArchitecturesAllowed=x64os
@@ -42,12 +42,13 @@ Type: files; Name: "{app}\WindowScatter.exe"
 Type: files; Name: "{app}\WindowScatter.dll"
 Type: files; Name: "{app}\WindowScatter.deps.json"
 Type: files; Name: "{app}\WindowScatter.runtimeconfig.json"
+Type: files; Name: "{group}\MissionView.lnk"
 
 [Icons]
-Name: "{group}\MissionView"; Filename: "{app}\MissionView.exe"; WorkingDir: "{app}"
+Name: "{group}\Amon View"; Filename: "{app}\MissionView.exe"; WorkingDir: "{app}"
 
 [Run]
-Filename: "{app}\MissionView.exe"; Description: "Reopen MissionView"; Flags: postinstall nowait skipifsilent runasoriginaluser; Check: RestartRequested
+Filename: "{app}\MissionView.exe"; Description: "Reopen Amon View"; Flags: postinstall nowait skipifsilent runasoriginaluser; Check: RestartRequested
 
 [Code]
 function RestartRequested: Boolean;

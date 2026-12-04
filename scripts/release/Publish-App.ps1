@@ -44,7 +44,7 @@ $packages += $runtimePacks | ForEach-Object {
     $_.name.ToLowerInvariant() + '/' + $_.version.Trim('[', ']').Split(',')[0].Trim()
 }
 $notices = [Collections.Generic.List[string]]::new()
-$notices.Add("MissionView includes these NuGet packages and self-contained runtimes.`n")
+$notices.Add("Amon View includes these NuGet packages and self-contained runtimes.`n")
 foreach ($package in ($packages | Sort-Object -Unique)) {
     $directory = $null
     foreach ($folder in $assets.packageFolders.PSObject.Properties.Name) {
