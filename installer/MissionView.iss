@@ -45,7 +45,7 @@ Type: files; Name: "{app}\WindowScatter.runtimeconfig.json"
 Type: files; Name: "{group}\MissionView.lnk"
 
 [Icons]
-Name: "{group}\Amon View"; Filename: "{app}\MissionView.exe"; WorkingDir: "{app}"
+Name: "{group}\Amon View"; Filename: "{app}\MissionView.exe"; Parameters: "--settings"; WorkingDir: "{app}"
 
 [Run]
 Filename: "{app}\MissionView.exe"; Description: "Reopen Amon View"; Flags: postinstall nowait skipifsilent runasoriginaluser; Check: RestartRequested

@@ -21,13 +21,16 @@ public partial class MainWindow
         }));
     }
 
-    private void OpenSettings()
+    internal void OpenSettings()
     {
+        if (isClosing) return;
         if (scatterInteraction.IsOpen) CancelSessionImmediately();
         if (settingsWindow != null)
         {
-            if (settingsWindow.WindowState == WindowState.Minimized) settingsWindow.WindowState = WindowState.Normal;
-            settingsWindow.Activate();
+            if (settingsWindow.WindowState == WindowState.Minimized)
+                Win32Interop.ShowWindow(new WindowInteropHelper(settingsWindow).Handle, Win32Interop.SW_RESTORE);
+            if (!settingsWindow.Activate())
+                System.Diagnostics.Trace.TraceWarning("Windows did not foreground Amon View Settings.");
             return;
         }
         settingsWindow = new SettingsWindow(settings, ApplyPreferences, CreateUpdateControls(),

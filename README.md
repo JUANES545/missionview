@@ -104,7 +104,11 @@ Press `Escape` to cancel. If you release too soon, press the shortcut again to e
 
 ## Make it yours
 
-Right-click the tray icon for **Settings**. Customize startup, shortcuts, hot corners, thumbnail size, dimming, the selection border, and display scope. Press `Enter` to apply a new hot-corner delay. **Show minimized windows in Overview** is on by default and independent of the App Exposé shelf.
+Click the **Amon View** icon in the Windows notification area or open **Amon View** from Start to open Settings. If you minimized Settings, either action restores the same window, as does clicking its taskbar button. Right-click the notification icon and select **Open overview**, or use your configured shortcut, to open Overview.
+
+Windows sign-in and the installer restart keep Amon View in the background. If an old pin launches it in the background, unpin it and pin the updated Start shortcut. For a portable copy, launch `MissionView.exe --settings` to open Settings.
+
+In Settings you can customize startup, shortcuts, hot corners, thumbnail size, dimming, the selection border, and display scope. Press `Enter` to apply a new hot-corner delay. **Show minimized windows in Overview** is on by default and independent of the App Exposé shelf.
 
 Check for updates in Settings or from the tray. Installed copies can opt in to **Install updates automatically** under **Settings → Updates** to download updates in the background. Amon View checks download integrity but does not check the publisher signature. Select **Restart to update** and confirm before Setup starts.
 
