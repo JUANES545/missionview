@@ -85,7 +85,7 @@ public partial class MainWindow
         catch (Exception error)
         {
             System.Diagnostics.Trace.TraceError($"Could not check for updates: {error}");
-            MessageBox.Show($"MissionView could not check for updates.\n\n{error.Message}", "MissionView",
+            MessageBox.Show($"Amon View could not check for updates.\n\n{error.Message}", "Amon View",
                 MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }

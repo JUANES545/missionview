@@ -111,8 +111,8 @@ public partial class MainWindow
 
     private static void ReportSettingsError(Exception error)
     {
-        System.Diagnostics.Trace.TraceError($"Could not apply MissionView settings: {error}");
-        MessageBox.Show($"MissionView could not apply your settings.\n\n{error.Message}",
-            "MissionView Settings", MessageBoxButton.OK, MessageBoxImage.Error);
+        System.Diagnostics.Trace.TraceError($"Could not apply Amon View settings: {error}");
+        MessageBox.Show($"Amon View could not apply your settings.\n\n{error.Message}",
+            "Amon View Settings", MessageBoxButton.OK, MessageBoxImage.Error);
     }
 }

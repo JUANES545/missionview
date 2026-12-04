@@ -26,9 +26,9 @@ internal sealed class ApplicationServices
     internal UpdateController CreateUpdates(Action shutdown, Dispatcher dispatcher)
     {
         var version = typeof(ApplicationServices).Assembly.GetName().Version
-            ?? throw new InvalidOperationException("The MissionView application version is missing.");
+            ?? throw new InvalidOperationException("The Amon View application version is missing.");
         if (!UpdateVersion.TryParse($"{version.Major}.{version.Minor}.{version.Build}", out var current))
-            throw new InvalidOperationException("The MissionView application version is invalid.");
+            throw new InvalidOperationException("The Amon View application version is invalid.");
         return new(new UpdateService(isInstalled: UpdateInstaller.IsInstalled), current, shutdown, UpdateInstaller.Start,
             new DispatcherSynchronizationContext(dispatcher), UpdateInstaller.IsSupported, UpdateInstaller.StartAndRestart);
     }

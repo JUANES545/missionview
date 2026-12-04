@@ -69,8 +69,8 @@ internal sealed partial class SettingsWindow : Window
             MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No) == MessageBoxResult.Yes);
         hotkey = source.Hotkey;
         appExposeHotkey = source.AppExposeHotkey;
-        Title = "MissionView";
-        AutomationProperties.SetName(this, "MissionView settings");
+        Title = "Amon View";
+        AutomationProperties.SetName(this, "Amon View settings");
         Width = Math.Min(720, SystemParameters.WorkArea.Width);
         Height = Math.Min(480, SystemParameters.WorkArea.Height);
         MaxHeight = SystemParameters.WorkArea.Height;
@@ -125,7 +125,7 @@ internal sealed partial class SettingsWindow : Window
         AddPreference(experimental, "virtual-desktop-strip", "Virtual desktops", desktopStrip,
             UnavailableOverviewDesktops.Reason, "virtual desktop switch move spaces");
         startup.IsChecked = source.RunOnStartup;
-        AddPreference(general, "startup", "Startup", startup, "Open MissionView when you sign in to Windows.", "start with Windows login");
+        AddPreference(general, "startup", "Startup", startup, "Open Amon View when you sign in to Windows.", "start with Windows login");
         foreach (var color in new[] { "White", "Blue", "Mint" })
             selectionBorder.Items.Add(new ComboBoxItem { Content = color, Tag = color });
         RestoreSelectionBorder(source);
@@ -165,7 +165,7 @@ internal sealed partial class SettingsWindow : Window
             "Record a shortcut with Ctrl, Alt or Win. Press Escape to cancel recording.", "hotkey keyboard");
         var useAltTab = new Button { Content = "Use Alt+Tab" };
         AddPreference(shortcuts, "windows-switcher", "Windows switcher", useAltTab,
-            "Use left Alt+Tab for Overview instead of the Windows switcher while MissionView is running.", "alt+tab alt tab");
+            "Use left Alt+Tab for Overview instead of the Windows switcher while Amon View is running.", "alt+tab alt tab");
         AutomationProperties.SetName(useAltTab, "Use Alt+Tab");
         useAltTab.Click += (_, _) =>
         {
@@ -232,8 +232,8 @@ internal sealed partial class SettingsWindow : Window
         hotCorners.Unchecked += (_, _) => SetCornerEnabled();
         SetCornerEnabled();
         var version = (typeof(SettingsWindow).Assembly.GetName().Version
-            ?? throw new InvalidOperationException("The MissionView application version is missing.")).ToString(3);
-        var versionLabel = new TextBlock { Text = $"MissionView v{version}", FontSize = 18, FontWeight = FontWeights.SemiBold,
+            ?? throw new InvalidOperationException("The Amon View application version is missing.")).ToString(3);
+        var versionLabel = new TextBlock { Text = $"Amon View v{version}", FontSize = 18, FontWeight = FontWeights.SemiBold,
             Margin = new Thickness(0, 0, 0, 12), TextWrapping = TextWrapping.Wrap };
         about.Children.Add(versionLabel);
         about.Children.Add(updatePanel);

@@ -144,10 +144,10 @@ public class IndependentShortcutTests
     }
 
     [Theory]
-    [InlineData("Win+W", null, "Opens MissionView instead of Widgets while MissionView is running.")]
-    [InlineData("Ctrl+F1", "Win+W", "Opens App Expose instead of Widgets while MissionView is running.")]
-    [InlineData("Win+Shift+W", "Alt+E", "Uses this shortcut for MissionView while it is running.")]
-    [InlineData("Win+E", null, "Uses this shortcut for MissionView while it is running.")]
+    [InlineData("Win+W", null, "Opens Amon View instead of Widgets while Amon View is running.")]
+    [InlineData("Ctrl+F1", "Win+W", "Opens App Expose instead of Widgets while Amon View is running.")]
+    [InlineData("Win+Shift+W", "Alt+E", "Uses this shortcut for Amon View while it is running.")]
+    [InlineData("Win+E", null, "Uses this shortcut for Amon View while it is running.")]
     public void PreviewIsPureAndOnlyNamesWidgetsForExactWinW(string normal, string? app, string expected)
     {
         Assert.True(OverviewShortcutPair.TryGetPreviewWarning(normal, app, out var warning, out var error));

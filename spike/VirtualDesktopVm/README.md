@@ -1,6 +1,6 @@
 # Virtual desktop VM probe
 
-MissionView does not build, package, or call this console project. An unbound build does not verify the native calls. The sole candidate is native x64 Windows 11 25H2 `26200.8117` ([KB5086672](https://support.microsoft.com/en-us/servicing/os/windows-11/2026/03/march-31-2026-kb5086672-os-builds-26200-8117-and-26100-8117-out-of-band)). Do not add a build based on a matching interface ID or a nearby update.
+Amon View does not build, package, or call this console project. An unbound build does not verify the native calls. The sole candidate is native x64 Windows 11 25H2 `26200.8117` ([KB5086672](https://support.microsoft.com/en-us/servicing/os/windows-11/2026/03/march-31-2026-kb5086672-os-builds-26200-8117-and-26100-8117-out-of-band)). Do not add a build based on a matching interface ID or a nearby update.
 
 ## ABI evidence
 
@@ -95,9 +95,9 @@ Exit `0` means the requested check, read, or confirmed result completed. Exit `2
 
 Stop on an HRESULT, crash, mismatch or Explorer incident and preserve the snapshot for review. Record build and revision, architecture, Explorer file version, source revision, case, exit code, HRESULT if applicable, and Task View agreement. Use redacted desktop labels in shared results. The probe prints desktop GUIDs and a shell-generation token to the local console; it does not enumerate windows, read their metadata, or persist telemetry. Even passing VM results do not authorize a product strip, settings, or a wider build allowlist.
 
-## Future MissionView integration (design only)
+## Future Amon View integration (design only)
 
-[Task View (`Win+Tab`)](https://support.microsoft.com/en-us/windows/experience/configure-multiple-desktops-in-windows) is the manual path when the feature is off or unavailable. The documented desktop manager can classify a known window or request a window move; it cannot represent an empty desktop or switch to one. Do not infer the list from MissionView's window inventory, read Explorer's private registry state as an API, automate Task View, or inject shortcuts as a fallback. File transfer between windows is independent of this contract.
+[Task View (`Win+Tab`)](https://support.microsoft.com/en-us/windows/experience/configure-multiple-desktops-in-windows) is the manual path when the feature is off or unavailable. The documented desktop manager can classify a known window or request a window move; it cannot represent an empty desktop or switch to one. Do not infer the list from Amon View's window inventory, read Explorer's private registry state as an API, automate Task View, or inject shortcuts as a fallback. File transfer between windows is independent of this contract.
 
 | Boundary | Minimum contract |
 |---|---|

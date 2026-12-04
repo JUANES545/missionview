@@ -13,8 +13,8 @@ namespace WindowScatter
             catch (Exception ex) when (JsonSettingsStore.IsPersistenceError(ex))
             {
                 System.Diagnostics.Trace.TraceError($"Could not load or migrate settings: {ex}");
-                MessageBox.Show($"MissionView could not load or migrate your settings. No existing settings were replaced.\n\n{ex.Message}",
-                    "MissionView", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show($"Amon View could not load or migrate your settings. No existing settings were replaced.\n\n{ex.Message}",
+                    "Amon View", MessageBoxButton.OK, MessageBoxImage.Error);
                 Shutdown(1);
                 return;
             }
