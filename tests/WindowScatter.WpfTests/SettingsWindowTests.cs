@@ -8,6 +8,8 @@ using System.Windows.Threading;
 using WindowScatter;
 using Xunit;
 
+// WindowChrome attaches handlers through shared WPF property descriptors.
+[Collection("Settings window")]
 public sealed class SettingsWindowTests
 {
     [Theory]

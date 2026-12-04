@@ -15,6 +15,7 @@ using System.Windows.Threading;
 using WindowScatter;
 using Xunit;
 
+[Collection("Settings window")]
 public sealed class UpdatePanelTests
 {
     [Theory]
