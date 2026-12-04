@@ -1,12 +1,12 @@
-# MissionView
+# Amon View
 
-<img src="assets/branding/missionview.svg" alt="MissionView logo" width="64" height="64">
+<img src="assets/branding/amon-view.png" alt="Amon View logo" width="64" height="64">
 
 A Mission Control-style overview for Windows. See your open windows across displays, preview them, and switch to the one you need.
 
 ## Get started
 
-Download **MissionView Setup** from [Releases](https://github.com/JUANES545/missionview/releases/latest), run it, then open MissionView from Start. Requires **Windows 11 x64, version 24H2 (build 26100) or later**. Setup includes the .NET runtime.
+Download the `MissionView-<version>-Setup.exe` installer from [Releases](https://github.com/JUANES545/missionview/releases/latest), run it, then open **Amon View** from Start. The download keeps the old filename so existing installations can update. Requires **Windows 11 x64, version 24H2 (build 26100) or later**. Setup includes the .NET runtime.
 
 Press `Win+W` to open the overview. Click a window to switch to it, or press `Escape` to return.
 
@@ -76,7 +76,7 @@ https://github.com/user-attachments/assets/4e6aa265-d1ed-409e-86bf-59e7bbbac960
 - **App Exposé:** Point at an app and open App Exposé to see its windows. Its bottom shelf lists minimized windows by title and icon, without live previews. Select one to restore it.
 - **Move or close:** With **All displays** enabled, drag a preview to another display and release, or press `Escape` to cancel. To close a window, middle-click its preview, use its **X**, or choose **Close window** from its menu.
 
-Closing sends a normal request once per window per overview session. The app decides whether to close; MissionView does not dismiss save prompts or force quit. A recognized owned prompt can take you out of the overview. If an app keeps its prompt inside the window, press `Escape` to check the last window you asked to close.
+Closing sends a normal request once per window per overview session. The app decides whether to close; Amon View does not dismiss save prompts or force quit. A recognized owned prompt can take you out of the overview. If an app keeps its prompt inside the window, press `Escape` to check the last window you asked to close.
 
 ## Keyboard controls
 
@@ -94,7 +94,7 @@ Closing sends a normal request once per window per overview session. The app dec
 
 Set shortcuts in **Settings → Shortcuts**. Both support `F1` through `F24` with `Win`, `Ctrl`, or `Alt`. App Exposé adds `Shift` to the overview shortcut unless you assign it separately. Give it its own shortcut if Overview uses `Alt+Tab` or already includes `Shift`.
 
-**Use Alt+Tab** replaces the Windows switcher while MissionView runs. Press left `Alt+Tab` to open Overview, then press it again to switch. Releasing Alt leaves Overview open. This does not assign `Alt+Shift+Tab` to App Exposé. `Win+W` opens MissionView instead of Widgets; Windows reserves shortcuts such as `Win+L` and `Ctrl+Alt+Delete`.
+**Use Alt+Tab** replaces the Windows switcher while Amon View runs. Press left `Alt+Tab` to open Overview, then press it again to switch. Releasing Alt leaves Overview open. This does not assign `Alt+Shift+Tab` to App Exposé. `Win+W` opens Amon View instead of Widgets; Windows reserves shortcuts such as `Win+L` and `Ctrl+Alt+Delete`.
 
 ### Switch windows during a file drag (experimental)
 
@@ -106,7 +106,7 @@ Press `Escape` to cancel. If you release too soon, press the shortcut again to e
 
 Right-click the tray icon for **Settings**. Customize startup, shortcuts, hot corners, thumbnail size, dimming, the selection border, and display scope. Press `Enter` to apply a new hot-corner delay. **Show minimized windows in Overview** is on by default and independent of the App Exposé shelf.
 
-Check for updates in Settings or from the tray. Installed copies can opt in to **Install updates automatically** under **Settings → Updates** to download updates in the background. MissionView checks download integrity but does not check the publisher signature. Select **Restart to update** and confirm before Setup starts.
+Check for updates in Settings or from the tray. Installed copies can opt in to **Install updates automatically** under **Settings → Updates** to download updates in the background. Amon View checks download integrity but does not check the publisher signature. Select **Restart to update** and confirm before Setup starts.
 
 ## Contribute
 

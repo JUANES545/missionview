@@ -24,7 +24,7 @@ internal static class UpdateInstaller
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or SecurityException)
         {
-            Trace.TraceWarning($"Could not verify MissionView installer registration: {ex.Message}");
+            Trace.TraceWarning($"Could not verify Amon View installer registration: {ex.Message}");
             return false;
         }
     }
@@ -37,7 +37,7 @@ internal static class UpdateInstaller
 
     internal static bool StartAndRestart(string path)
     {
-        if (!IsInstalled()) throw new UpdateException("Restarting to update requires a registered MissionView installation.");
+        if (!IsInstalled()) throw new UpdateException("Restarting to update requires a registered Amon View installation.");
         return Start(path, "/RESTARTMISSIONVIEW");
     }
 

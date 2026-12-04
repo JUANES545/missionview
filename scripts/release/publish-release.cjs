@@ -151,7 +151,7 @@ async function publish({ github, context, core }, plan, directory) {
   if (!release) {
     release = (await github.rest.repos.createRelease({
       ...repo, tag_name: plan.tag, target_commitish: plan.sha,
-      name: `MissionView ${plan.version}`, draft: true, prerelease: false,
+      name: `Amon View ${plan.version}`, draft: true, prerelease: false,
       body: `Windows x64 installer and self-contained ZIP. No .NET installation required.\n\n` +
         `Requires Windows 11 24H2 (build 26100) or later. Unsigned binaries may trigger SmartScreen.\n\n` +
         `Verify downloads with SHA256SUMS.txt.\n\nSource: ${plan.sha}`

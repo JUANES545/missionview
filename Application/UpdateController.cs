@@ -69,7 +69,7 @@ internal sealed class UpdateController : INotifyPropertyChanged, IDisposable
         }
         await SetStateAsync(release is null
             ? new(UpdateStatus.UpToDate, "You're up to date.")
-            : new(UpdateStatus.Available, $"MissionView {release.Version} is available.", AvailableVersion: release.Version)).ConfigureAwait(false);
+            : new(UpdateStatus.Available, $"Amon View {release.Version} is available.", AvailableVersion: release.Version)).ConfigureAwait(false);
     }
 
     public Task DownloadAsync() => RunAsync(token => DownloadReleaseAsync(token, background: false));
@@ -90,7 +90,7 @@ internal sealed class UpdateController : INotifyPropertyChanged, IDisposable
         }
         stagedInBackground = background;
         await SetStateAsync(new(UpdateStatus.ReadyToInstall,
-            "Installer integrity verified. Publisher signature not verified by MissionView; review compatibility and Windows warnings.",
+            "Installer integrity verified. Publisher signature not verified by Amon View; review compatibility and Windows warnings.",
             Progress: 1, AvailableVersion: release.Version)).ConfigureAwait(false);
     }
 
@@ -103,8 +103,8 @@ internal sealed class UpdateController : INotifyPropertyChanged, IDisposable
         EnsurePlatform();
         var launch = restart ? restartInstaller : startInstaller;
         if (launch is null || (restart && !IsInstalled))
-            throw new UpdateException("Restarting to update requires a registered MissionView installation.");
-        await SetStateAsync(new(UpdateStatus.AwaitingConfirmation, "Confirm installation. MissionView has not verified the publisher signature.", true,
+            throw new UpdateException("Restarting to update requires a registered Amon View installation.");
+        await SetStateAsync(new(UpdateStatus.AwaitingConfirmation, "Confirm installation. Amon View has not verified the publisher signature.", true,
             AvailableVersion: release.Version)).ConfigureAwait(false);
         bool approved = await OnContextAsync(() => confirm(release, token)).ConfigureAwait(false);
         token.ThrowIfCancellationRequested();
@@ -133,9 +133,9 @@ internal sealed class UpdateController : INotifyPropertyChanged, IDisposable
             try { requestShutdown(); }
             catch (Exception ex)
             {
-                Trace.TraceError($"Installer started, but MissionView shutdown failed: {ex}");
+                Trace.TraceError($"Installer started, but Amon View shutdown failed: {ex}");
                 SetState(new(UpdateStatus.Error,
-                    "The installer started, but MissionView could not finish its shutdown. Installation is not confirmed.",
+                    "The installer started, but Amon View could not finish its shutdown. Installation is not confirmed.",
                     AvailableVersion: release.Version));
             }
             return Task.FromResult(true);
@@ -162,7 +162,7 @@ internal sealed class UpdateController : INotifyPropertyChanged, IDisposable
             if (background && (disposed || installerStarted)) return Task.CompletedTask;
             if (installerStarted)
             {
-                var error = new UpdateException("The installer has already started in this session. Follow the Windows installer and restart MissionView before checking again. No second installer will be started.");
+                var error = new UpdateException("The installer has already started in this session. Follow the Windows installer and restart Amon View before checking again. No second installer will be started.");
                 Trace.TraceWarning(error.Message);
                 return Task.FromException(error);
             }
@@ -193,7 +193,7 @@ internal sealed class UpdateController : INotifyPropertyChanged, IDisposable
             if (!cancelled) Trace.TraceError($"Update failed: {ex}");
             if (!expected) unexpected = ex;
             string message = installerStarted
-                ? "The installer started, but MissionView could not finish its shutdown. Installation is not confirmed."
+                ? "The installer started, but Amon View could not finish its shutdown. Installation is not confirmed."
                 : cancelled ? "Update cancelled. Your current installation is unchanged."
                 : expected ? ErrorMessage(ex) : "An unexpected update error occurred. Your current installation is unchanged.";
             try

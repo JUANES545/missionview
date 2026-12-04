@@ -1,5 +1,5 @@
-MissionView delivery
-====================
+Amon View delivery
+==================
 
 Status
 ------
@@ -73,6 +73,10 @@ Each release contains exactly:
   release-manifest.json
   SHA256SUMS.txt
 
+New GitHub releases use the display title "Amon View X.Y.Z". Keep the four
+asset names and the "MissionView release vX.Y.Z" tag subject: installed clients
+validate these, the existing repository URL, the manifest and the checksums.
+
 The self-contained output includes LICENSE and generated third-party notices
 from restored dependency/runtime manifests and their license/notice files.
 The installer shares the same files as the ZIP. Both exclude settings, diagnostic
@@ -89,9 +93,10 @@ not been established; physical hardware acceptance is separate.
 The installer runs per-user without elevation, offers a folder selector, and
 defaults to LocalAppData\Programs\MissionView. Users must select a writable path.
 The comma-separated CloseApplicationsFilter covers WindowScatter.exe and
-MissionView.exe. Inno checks only Files/InstallDelete entries, so InstallDelete
-names the four obsolete WindowScatter application binaries explicitly. It does
-not delete settings, other files or directories. Setup does not restart the app.
+MissionView.exe. InstallDelete names the four obsolete WindowScatter binaries
+explicitly and removes the old MissionView shortcut in the selected Start menu
+folder. Upgrades default to the previous Start menu folder; new installs default
+to Amon View. Setup does not delete settings or restart the app automatically.
 It preserves the AppId/install directory on upgrades and never bundles or deletes
 settings. The app uses LocalAppData\MissionView\settings.json regardless of its
 installation folder. When that file is absent, it migrates settings.json beside
@@ -103,6 +108,10 @@ or move. Isolated migration tests do not replace installer upgrade acceptance.
 No signing certificate is configured. Do not describe these binaries as signed,
 trusted by SmartScreen, or ready for public release. Apply any future signing
 step BEFORE checksums and verify signatures; never fabricate certificate status.
+
+The app executable, Settings, tray, and Setup share the same icon file. After
+replacing assets\branding\amon-view.png, regenerate MissionView.ico with
+.\assets\branding\Generate-Icons.ps1 and commit both assets.
 
 Publishing and recovery
 -----------------------

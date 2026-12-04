@@ -541,7 +541,7 @@ namespace WindowScatter
             isTransitioning = false;
             isScatterActive = false;
             if (!isClosing)
-                MessageBox.Show(this, "Windows could not display the overview controls.", "MissionView",
+                MessageBox.Show(this, "Windows could not display the overview controls.", "Amon View",
                     MessageBoxButton.OK, MessageBoxImage.Warning);
         }
 
@@ -751,7 +751,7 @@ namespace WindowScatter
         private void RequestDesktopToggle()
         {
             if (!desktopToggle.TryToggle(DesktopToggle.ToggleShell))
-                MessageBox.Show(this, "Windows could not toggle the desktop.", "MissionView",
+                MessageBox.Show(this, "Windows could not toggle the desktop.", "Amon View",
                     MessageBoxButton.OK, MessageBoxImage.Warning);
         }
 
@@ -780,7 +780,7 @@ namespace WindowScatter
                             });
                         }
                     }, HideAllViews, DesktopToggle.ToggleShell, QueueOverviewCleanup))
-                    MessageBox.Show(this, "Windows could not toggle the desktop.", "MissionView",
+                    MessageBox.Show(this, "Windows could not toggle the desktop.", "Amon View",
                         MessageBoxButton.OK, MessageBoxImage.Warning);
             }
             catch (Exception ex)
@@ -798,20 +798,20 @@ namespace WindowScatter
             try
             {
                 using var iconStream = typeof(MainWindow).Assembly.GetManifestResourceStream("MissionView.TrayIcon.ico")
-                    ?? throw new InvalidOperationException("The MissionView tray icon resource is missing.");
+                    ?? throw new InvalidOperationException("The Amon View tray icon resource is missing.");
                 using var sourceIcon = new System.Drawing.Icon(iconStream);
                 trayImage = (System.Drawing.Icon)sourceIcon.Clone();
                 trayIcon = new System.Windows.Forms.NotifyIcon
                 {
-                    Text = "MissionView",
+                    Text = "Amon View",
                     Icon = trayImage,
                     Visible = true
                 };
 
                 var menu = new System.Windows.Forms.ContextMenuStrip();
                 var version = (typeof(MainWindow).Assembly.GetName().Version
-                    ?? throw new InvalidOperationException("The MissionView application version is missing.")).ToString(3);
-                menu.Items.Add(new System.Windows.Forms.ToolStripMenuItem($"MissionView v{version}") { Enabled = false, Tag = "Version" });
+                    ?? throw new InvalidOperationException("The Amon View application version is missing.")).ToString(3);
+                menu.Items.Add(new System.Windows.Forms.ToolStripMenuItem($"Amon View v{version}") { Enabled = false, Tag = "Version" });
                 menu.Items.Add(new System.Windows.Forms.ToolStripSeparator());
 
                 var triggerItem = new System.Windows.Forms.ToolStripMenuItem(
@@ -863,13 +863,13 @@ namespace WindowScatter
             }
             catch (Exception ex)
             {
-                System.Diagnostics.Trace.TraceError($"Could not create the MissionView tray icon: {ex}");
+                System.Diagnostics.Trace.TraceError($"Could not create the Amon View tray icon: {ex}");
                 trayIcon?.Dispose();
                 trayIcon = null;
                 trayImage?.Dispose();
                 trayImage = null;
-                MessageBox.Show("MissionView could not create its notification area icon. You can still use the configured shortcut.",
-                    "MissionView", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show("Amon View could not create its notification area icon. You can still use the configured shortcut.",
+                    "Amon View", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 

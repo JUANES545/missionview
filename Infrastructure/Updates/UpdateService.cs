@@ -64,7 +64,7 @@ internal sealed class UpdateService : IUpdateService
                 var verified = await VerifyReleaseAsync(candidate.Release, candidate.Version, sourceSha, timeout.Token).ConfigureAwait(false);
                 return verified.Version.CompareTo(currentVersion) > 0 ? verified : null;
             }
-            throw new UpdateException("No stable MissionView release with an owned annotated tag was found.");
+            throw new UpdateException("No stable Amon View release with an owned annotated tag was found.");
         }
         catch (OperationCanceledException) when (!cancellationToken.IsCancellationRequested)
         {
@@ -96,7 +96,7 @@ internal sealed class UpdateService : IUpdateService
     {
         string tag = "v" + version;
         Require(Text(release, "html_url") == $"https://github.com/{Repository}/releases/tag/{tag}",
-            "Release repository identity does not match MissionView.");
+            "Release repository identity does not match Amon View.");
         var assets = Property(release, "assets");
         Require(assets.ValueKind == JsonValueKind.Array && assets.GetArrayLength() == 4,
             "The release must contain exactly the four published assets.");
@@ -115,7 +115,7 @@ internal sealed class UpdateService : IUpdateService
             Require(Regex.IsMatch(digest, @"\Asha256:[a-f0-9]{64}\z"), "The release asset SHA-256 digest is missing or invalid.");
             string url = Text(asset, "browser_download_url");
             Require(url == $"https://github.com/{Repository}/releases/download/{tag}/{name}",
-                "Release asset URL is not the expected MissionView download.");
+                "Release asset URL is not the expected Amon View download.");
             byName.Add(name, new UpdateAsset(name, new Uri(url), size, digest[7..]));
         }
         byte[] checksumBytes = await GetAssetBytesAsync(byName["SHA256SUMS.txt"], token).ConfigureAwait(false);
@@ -138,7 +138,7 @@ internal sealed class UpdateService : IUpdateService
     {
         cancellationToken.ThrowIfCancellationRequested();
         if (background && !IsInstalled)
-            throw new UpdateException("Background downloads require a registered MissionView installation.");
+            throw new UpdateException("Background downloads require a registered Amon View installation.");
         var asset = release.Installer;
         Require(asset.Name == $"MissionView-{release.Version}-Setup.exe" &&
             asset.Url.AbsoluteUri == $"https://github.com/{Repository}/releases/download/v{release.Version}/{asset.Name}" &&
@@ -282,7 +282,7 @@ internal sealed class UpdateService : IUpdateService
         if (!asset)
         {
             Require(uri.Host == "api.github.com" && uri.AbsolutePath.StartsWith($"/repos/{Repository}/", StringComparison.Ordinal),
-                "An update API URL is outside the MissionView repository.");
+                "An update API URL is outside the Amon View repository.");
             return;
         }
         Require(uri == initial ||

@@ -28,7 +28,7 @@ public class OverviewChromeLifecycleTests
 
                 Assert.NotEqual(IntPtr.Zero, new WindowInteropHelper(host).EnsureHandle());
                 Assert.NotEqual(IntPtr.Zero, new WindowInteropHelper(chrome).EnsureHandle());
-                Assert.Equal("MissionView controls", new WindowAutomationPeer(chrome).GetName());
+                Assert.Equal("Amon View controls", new WindowAutomationPeer(chrome).GetName());
                 Assert.Same(host, chrome.Owner);
                 Assert.False(chrome.ShowInTaskbar);
                 Assert.NotEqual(0, GetWindowLong(new WindowInteropHelper(chrome).Handle, GWL_EXSTYLE) & WS_EX_TOOLWINDOW);

@@ -82,11 +82,11 @@ public sealed class SettingsPresentationTests
             var window = Create();
             try
             {
-                Assert.Equal("MissionView", window.Title);
-                Assert.Equal("MissionView settings", new WindowAutomationPeer(window).GetName());
-                Assert.Single(Logical(window).OfType<TextBlock>(), text => text.Text == "MissionView");
+                Assert.Equal("Amon View", window.Title);
+                Assert.Equal("Amon View settings", new WindowAutomationPeer(window).GetName());
+                Assert.Single(Logical(window).OfType<TextBlock>(), text => text.Text == "Amon View");
                 Assert.DoesNotContain(Logical(window).OfType<TextBlock>(), text => text.Text == "Settings");
-                Assert.DoesNotContain(Logical(window).OfType<TextBlock>(), text => text.Text == "MissionView settings");
+                Assert.DoesNotContain(Logical(window).OfType<TextBlock>(), text => text.Text == "Amon View settings");
                 var links = Logical(window).OfType<Hyperlink>().ToArray();
                 Assert.Equal(new[]
                 {
@@ -125,10 +125,10 @@ public sealed class SettingsPresentationTests
                 var chrome = System.Windows.Shell.WindowChrome.GetWindowChrome(window);
                 Assert.True(chrome.UseAeroCaptionButtons);
                 Assert.InRange(Math.Abs(chrome.GlassFrameThickness.Top - header.RowDefinitions[0].ActualHeight), 0, 1);
-                Assert.Equal("MissionView", window.Title);
+                Assert.Equal("Amon View", window.Title);
                 Assert.True(System.Windows.Shell.WindowChrome.GetIsHitTestVisibleInChrome(field));
                 Assert.True(System.Windows.Shell.WindowChrome.GetIsHitTestVisibleInChrome(search));
-                var brand = Logical(header).OfType<TextBlock>().Single(t => t.Text == "MissionView");
+                var brand = Logical(header).OfType<TextBlock>().Single(t => t.Text == "Amon View");
                 var origin = search.TranslatePoint(new Point(), header);
                 Assert.True(search.ActualWidth >= (width >= 376 ? 72 : 20));
                 Assert.True(search.ActualHeight >= font + search.Padding.Top + search.Padding.Bottom);
@@ -634,7 +634,7 @@ public sealed class SettingsPresentationTests
                     < System.Windows.Input.KeyboardNavigation.GetTabIndex(Logical(window).OfType<StackPanel>()
                         .Single(p => p.Children.OfType<ScrollViewer>().Any(s => s.Content is TextBlock t &&
                             AutomationProperties.GetLiveSetting(t) == AutomationLiveSetting.Assertive))));
-                Assert.DoesNotContain(Logical(window).OfType<Button>(), b => b.Content is string s && s.StartsWith("MissionView v"));
+                Assert.DoesNotContain(Logical(window).OfType<Button>(), b => b.Content is string s && s.StartsWith("Amon View v"));
             }
             finally { window.Close(); }
         });

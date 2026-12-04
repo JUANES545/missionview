@@ -73,12 +73,12 @@ namespace WindowScatter
             if (!TryParse(normalText, appExposeText, out var pair, out error)) return false;
             var widgets = new OverviewHotkey(8, 'W');
             warning = pair.Normal.IsAltTab
-                ? "Replaces the Windows switcher (left Alt+Tab) while MissionView is running."
+                ? "Replaces the Windows switcher (left Alt+Tab) while Amon View is running."
                 : pair.Normal == widgets
-                ? "Opens MissionView instead of Widgets while MissionView is running."
+                ? "Opens Amon View instead of Widgets while Amon View is running."
                 : pair.AppExpose == widgets
-                    ? "Opens App Expose instead of Widgets while MissionView is running."
-                    : "Uses this shortcut for MissionView while it is running.";
+                    ? "Opens App Expose instead of Widgets while Amon View is running."
+                    : "Uses this shortcut for Amon View while it is running.";
             return true;
         }
     }

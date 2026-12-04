@@ -368,7 +368,7 @@ namespace WindowScatter
             {
                 foreach (var view in disabled) view.chromeWindow.IsEnabled = false;
                 MessageBox.Show(this, $"Windows could not confirm the requested move.\n{error.Message}",
-                    "MissionView", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    "Amon View", MessageBoxButton.OK, MessageBoxImage.Warning);
             }
             finally
             {
@@ -422,7 +422,7 @@ namespace WindowScatter
                 QueueOverviewCleanup();
             }
             else return;
-            trayIcon?.ShowBalloonTip(3000, "MissionView",
+            trayIcon?.ShowBalloonTip(3000, "Amon View",
                 "Display settings changed. Open the overview again.", System.Windows.Forms.ToolTipIcon.Info);
         }
 
