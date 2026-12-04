@@ -789,10 +789,6 @@ namespace WindowScatter
             }
         }
 
-        /// <summary>
-        /// Keeps the app recallable while hidden: tray icon re-triggers scatter on
-        /// left double-click and exposes preferences and app actions.
-        /// </summary>
         private void SetupTrayIcon()
         {
             try
@@ -853,13 +849,7 @@ namespace WindowScatter
                     item.Padding = new System.Windows.Forms.Padding(8, 5, 8, 5);
                 trayIcon.ContextMenuStrip = menu;
 
-                BindTrayOverview(trayIcon, async () =>
-                {
-                    await Dispatcher.InvokeAsync(async () =>
-                    {
-                        await ToggleScatterAsync();
-                    });
-                });
+                BindTraySettings(trayIcon, OpenSettings);
             }
             catch (Exception ex)
             {
