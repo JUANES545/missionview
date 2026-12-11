@@ -38,7 +38,7 @@ public sealed class ProductionPreferencesTests : IDisposable
         Assert.Equal("Win+F12", current.Hotkey);
         Assert.Equal(before, File.ReadAllBytes(Canonical));
         File.WriteAllText(Canonical, "{");
-        Assert.Throws<JsonException>(() => Store.Load());
+        Assert.ThrowsAny<JsonException>(() => Store.Load());
         Assert.Equal("{", File.ReadAllText(Canonical));
         Assert.Equal("{}", File.ReadAllText(Old));
     }

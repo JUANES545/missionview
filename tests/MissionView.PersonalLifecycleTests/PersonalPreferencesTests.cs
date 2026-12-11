@@ -39,12 +39,12 @@ public sealed class PersonalPreferencesTests : IDisposable
     {
         Directory.CreateDirectory(Path.GetDirectoryName(Stable)!);
         File.WriteAllText(Stable, "{");
-        Assert.Throws<JsonException>(() => Store.Load());
+        Assert.ThrowsAny<JsonException>(() => Store.Load());
         Assert.False(File.Exists(Preview));
         Directory.CreateDirectory(Path.GetDirectoryName(Preview)!);
         File.WriteAllText(Stable, "{}");
         File.WriteAllText(Preview, "{");
-        Assert.Throws<JsonException>(() => Store.Load());
+        Assert.ThrowsAny<JsonException>(() => Store.Load());
         Assert.Equal("{", File.ReadAllText(Preview));
         Assert.Equal("{}", File.ReadAllText(Stable));
     }

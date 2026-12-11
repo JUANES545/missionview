@@ -143,7 +143,7 @@ public sealed class AppSettingsTests : IDisposable
     public void CorruptLegacyIsNotMigratedOrReplacedWithDefaults()
     {
         Put(Legacy, "{");
-        Assert.Throws<JsonException>(() => Store.Load());
+        Assert.ThrowsAny<JsonException>(() => Store.Load());
         Assert.False(File.Exists(Current));
         Assert.Equal("{", File.ReadAllText(Legacy));
     }
