@@ -537,6 +537,8 @@ public class MainWindowNavigationTests
         var peer = System.Windows.Automation.Peers.UIElementAutomationPeer.CreatePeerForElement(oldStrip);
         var oldEntry = Assert.Single(peer.GetChildren());
         Assert.Equal(minimized.Title + ", minimized", oldEntry.GetName());
+        var oldSelection = Assert.IsAssignableFrom<ISelectionItemProvider>(oldEntry.GetPattern(PatternInterface.SelectionItem));
+        var oldInvoke = Assert.IsAssignableFrom<IInvokeProvider>(oldEntry.GetPattern(PatternInterface.Invoke));
 
         app.Rebuild(false, minimized);
         Assert.Equal(IntPtr.Zero, app.Selected);
@@ -550,10 +552,11 @@ public class MainWindowNavigationTests
         Assert.Empty(Assert.Single(app.Snapshot()).MinimizedVisible);
         Assert.Equal(Visibility.Visible, app.EmptyState.Visibility);
         Assert.Equal("No windows from this application on this display.", app.EmptyState.Text);
-        Assert.Throws<InvalidOperationException>(() => ((System.Windows.Automation.Provider.ISelectionItemProvider)
-            oldEntry.GetPattern(System.Windows.Automation.Peers.PatternInterface.SelectionItem)).Select());
-        Assert.Throws<System.Windows.Automation.ElementNotEnabledException>(() => ((System.Windows.Automation.Provider.IInvokeProvider)
-            oldEntry.GetPattern(System.Windows.Automation.Peers.PatternInterface.Invoke)).Invoke());
+        Assert.False(oldEntry.IsEnabled());
+        Assert.Throws<ElementNotEnabledException>(oldSelection.Select);
+        Assert.Throws<ElementNotEnabledException>(oldInvoke.Invoke);
+        Dispatcher.CurrentDispatcher.Invoke(() => { }, DispatcherPriority.Background);
+        Assert.Equal(IntPtr.Zero, app.Selected);
         Assert.Equal(0, app.ActivationRequests);
         Assert.True(minimized.WasMinimized);
         app.Tab(1);
