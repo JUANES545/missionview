@@ -16,6 +16,9 @@ const SETTINGS: &str = "settings.json";
 const REPARSE_POINT: u32 = 0x400;
 const OPEN_REPARSE_POINT: u32 = 0x0020_0000;
 const BACKUP_SEMANTICS: u32 = 0x0200_0000;
+const DELETE_ON_CLOSE: u32 = 0x0400_0000;
+const SHARE_READ: u32 = 1;
+const SHARE_WRITE: u32 = 2;
 
 #[link(name = "kernel32")]
 unsafe extern "system" {
@@ -65,8 +68,6 @@ fn missing<T>(result: io::Result<T>) -> io::Result<Option<T>> {
     }
 }
 
-// Hold both application directories without write/delete sharing while resolving children.
-// Never follow a junction in place of the preview directory, even on first run.
 fn directory(path: &Path, create: bool) -> io::Result<File> {
     if create {
         match fs::create_dir(path) {
@@ -74,9 +75,13 @@ fn directory(path: &Path, create: bool) -> io::Result<File> {
             other => other?,
         }
     }
+    open_directory(path, SHARE_READ)
+}
+
+fn open_directory(path: &Path, share: u32) -> io::Result<File> {
     let file = OpenOptions::new()
         .read(true)
-        .share_mode(1)
+        .share_mode(share)
         .custom_flags(BACKUP_SEMANTICS | OPEN_REPARSE_POINT)
         .open(path)?;
     let meta = file.metadata()?;
@@ -90,7 +95,7 @@ fn profile(path: &Path) -> io::Result<Option<File>> {
     let file = missing(
         OpenOptions::new()
             .read(true)
-            .share_mode(1)
+            .share_mode(SHARE_READ)
             .custom_flags(OPEN_REPARSE_POINT)
             .open(path),
     )?;
@@ -134,13 +139,13 @@ fn open(root: &Path) -> io::Result<(Option<File>, bool)> {
 }
 
 fn write(root: &Path, bytes: &[u8], overwrite: bool) -> io::Result<()> {
+    #[cfg(not(feature = "production"))]
     let _root = directory(root, true)?;
     #[cfg(not(feature = "production"))]
-    let destination = root.join(PREVIEW);
-    #[cfg(not(feature = "production"))]
-    let _preview = directory(&destination, true)?;
+    let destination = &root.join(PREVIEW);
     #[cfg(feature = "production")]
     let destination = root;
+    let strict = directory(destination, true)?;
     let destination = fs::canonicalize(destination)?;
     let target = destination.join(SETTINGS);
     let replace = overwrite
@@ -157,6 +162,16 @@ fn write(root: &Path, bytes: &[u8], overwrite: bool) -> io::Result<()> {
     }
     let [a, b, c, d] = guid;
     let temp = destination.join(format!(".settings-{a:08x}{b:08x}{c:08x}{d:08x}.tmp"));
+    // Windows opens the destination directory for FILE_ADD_FILE during a path-based rename.
+    // Keep denying directory deletion; the unmovable child keeps it nonempty so it cannot
+    // become a junction when we release the stricter handle for the commit.
+    let _pin = OpenOptions::new()
+        .create_new(true)
+        .write(true)
+        .share_mode(0)
+        .custom_flags(DELETE_ON_CLOSE)
+        .open(temp.with_extension("pin"))?;
+    let _commit_directory = open_directory(&destination, SHARE_READ | SHARE_WRITE)?;
     let mut file = OpenOptions::new()
         .create_new(true)
         .write(true)
@@ -166,6 +181,7 @@ fn write(root: &Path, bytes: &[u8], overwrite: bool) -> io::Result<()> {
         file.write_all(bytes)?;
         file.sync_all()?;
         drop(file);
+        drop(strict);
         let wide = |p: &Path| p.as_os_str().encode_wide().chain([0]).collect::<Vec<_>>();
         let (temp, target) = (wide(&temp), wide(&target));
         let ok = unsafe {
@@ -261,6 +277,27 @@ mod tests {
         assert_eq!(fs::read(destination.join(SETTINGS)).unwrap(), existing);
         assert_eq!(fs::read_dir(&destination).unwrap().count(), 1);
         assert_eq!(root.join(SETTINGS).exists(), cfg!(feature = "production"));
+        fs::remove_dir_all(root).unwrap();
+    }
+
+    #[cfg(feature = "production")]
+    #[test]
+    fn saving_respects_an_open_profile_and_cleans_up_after_commit() {
+        let mut guid = [0; 4];
+        assert_eq!(unsafe { CoCreateGuid(&mut guid) }, 0);
+        let root = std::env::temp_dir().join(format!("AmonSaveFixture-{guid:x?}"));
+        fs::create_dir(&root).unwrap();
+        let target = root.join(SETTINGS);
+        fs::write(&target, b"original").unwrap();
+
+        let reader = profile(&target).unwrap().unwrap();
+        assert!(write(&root, b"new", true).is_err());
+        assert_eq!(fs::read(&target).unwrap(), b"original");
+        assert_eq!(fs::read_dir(&root).unwrap().count(), 1);
+        drop(reader);
+        write(&root, b"new", true).unwrap();
+        assert_eq!(fs::read(&target).unwrap(), b"new");
+        assert_eq!(fs::read_dir(&root).unwrap().count(), 1);
         fs::remove_dir_all(root).unwrap();
     }
 
