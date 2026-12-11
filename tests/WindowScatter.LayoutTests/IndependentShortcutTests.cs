@@ -210,17 +210,17 @@ public class IndependentShortcutTests
     }
 
     [Fact]
-    public void LegacyShiftDoesNotEnableAnyUnexpectedApplicationShortcut()
+    public void LegacyShiftRegistersOnlyTheSavedOverviewShortcutWithoutAStartupWarning()
     {
         var pair = OverviewShortcutPair.Parse("Win+Shift+F12", null);
         Assert.Null(pair.AppExpose);
         var native = new Registration();
         var bindings = native.Create();
         Assert.True(bindings.TryInitialize("Win+Shift+F12", null, out var warning));
-        Assert.NotEmpty(warning);
+        Assert.Empty(warning);
         Assert.True(bindings.MatchesNormal(0x7B, 12));
         Assert.Null(bindings.AppExpose);
-        Assert.Single(native.Active);
+        Assert.Equal(KeyValuePair.Create(OverviewHotkeys.NormalId, pair.Normal), Assert.Single(native.Active));
     }
 
     [Theory]
