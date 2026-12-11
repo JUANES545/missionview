@@ -15,6 +15,9 @@ namespace WindowScatter
         protected override void OnStartup(StartupEventArgs e)
         {
             base.OnStartup(e);
+#if RUST_HYBRID_UI
+            if (!TryLoadEngine()) return;
+#endif
             bool openSettings = SettingsActivation.IsRequested(e.Args);
             string endpoint;
             try
@@ -28,7 +31,7 @@ namespace WindowScatter
             }
             catch (Exception error) when (error is IOException or UnauthorizedAccessException or OperationCanceledException)
             {
-                Trace.TraceError($"Could not start or activate Amon View: {error}");
+                Trace.TraceError($"Could not start or activate Amon View: {SettingsActivation.Diagnostic(error)}");
                 if (openSettings)
                     MessageBox.Show("Amon View could not open Settings. If Amon View is running, try its notification area icon.",
                         "Amon View", MessageBoxButton.OK, MessageBoxImage.Error);
@@ -36,10 +39,13 @@ namespace WindowScatter
                 return;
             }
 
+#if RUST_OVERVIEW_ENGINE && !RUST_HYBRID_UI
+            if (!TryLoadEngine()) return;
+#endif
             try { Services = new ApplicationServices(JsonSettingsStore.ForCurrentUser()); }
             catch (Exception ex) when (JsonSettingsStore.IsPersistenceError(ex))
             {
-                System.Diagnostics.Trace.TraceError($"Could not load or migrate settings: {ex}");
+                Trace.TraceError($"Could not load or migrate settings: {SettingsActivation.Diagnostic(ex)}");
                 MessageBox.Show($"Amon View could not load or migrate your settings. No existing settings were replaced.\n\n{ex.Message}",
                     "Amon View", MessageBoxButton.OK, MessageBoxImage.Error);
                 Shutdown(1);
@@ -66,6 +72,9 @@ namespace WindowScatter
             finally
             {
                 activationStop?.Dispose();
+#if RUST_HYBRID_UI
+                Services?.Overview.Model.Dispose();
+#endif
                 instanceMutex?.ReleaseMutex();
                 instanceMutex?.Dispose();
                 base.OnExit(e);
@@ -88,7 +97,7 @@ namespace WindowScatter
                     catch (Exception error) when (error is IOException or OperationCanceledException)
                     {
                         if (!TryAcquire(mutex)) throw;
-                        Trace.TraceInformation($"Taking over Amon View startup after the previous instance exited: {error.Message}");
+                        Trace.TraceInformation($"Taking over Amon View startup after the previous instance exited: {SettingsActivation.Diagnostic(error, messageOnly: true)}");
                     }
                 }
                 instanceMutex = mutex;
@@ -102,8 +111,27 @@ namespace WindowScatter
 
         private static bool TryAcquire(Mutex mutex)
         {
+#if RUST_HYBRID_UI
+            return RustSettingsActivation.TryAcquire(mutex);
+#else
             try { return mutex.WaitOne(0); }
             catch (AbandonedMutexException) { return true; }
+#endif
         }
+
+#if RUST_OVERVIEW_ENGINE
+        private bool TryLoadEngine()
+        {
+            try { RustOverviewLibrary.EnsureLoaded(); return true; }
+            catch (Exception ex) when (ex is IOException or InvalidDataException or UnauthorizedAccessException or DllNotFoundException or BadImageFormatException)
+            {
+                Trace.TraceError($"Could not load the Rust overview engine: {SettingsActivation.Diagnostic(ex)}");
+                MessageBox.Show($"Could not load the Rust overview engine.\n\n{ex.Message}",
+                    "Amon View", MessageBoxButton.OK, MessageBoxImage.Error);
+                Shutdown(1);
+                return false;
+            }
+        }
+#endif
     }
 }

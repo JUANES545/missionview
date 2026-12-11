@@ -5,6 +5,26 @@ using Xunit;
 public sealed class AppSettingsTests : IDisposable
 {
     [Fact]
+    public void VirtualDesktopStripDefaultsOffAndIgnoresTheRetiredSwitchingPreference()
+    {
+        Assert.False(new AppSettings().EnableVirtualDesktopStrip);
+        Put(Current, """{"EnableAdjacentDesktopSwitch":true}""");
+        var settings = Store.Load();
+        Assert.False(settings.EnableVirtualDesktopStrip);
+
+        var preferences = new PreferencesService(settings, Store.Save);
+        var candidate = settings.Copy();
+        candidate.EnableVirtualDesktopStrip = true;
+        Assert.True(preferences.TryApply(candidate, () => { }, () => { }, error => throw error));
+        var reopened = Store.Load();
+        Assert.True(reopened.EnableVirtualDesktopStrip);
+        Assert.DoesNotContain("EnableAdjacentDesktopSwitch", File.ReadAllText(Current));
+        reopened.EnableVirtualDesktopStrip = false;
+        Assert.True(preferences.TryApply(reopened, () => { }, () => { }, error => throw error));
+        Assert.False(Store.Load().EnableVirtualDesktopStrip);
+    }
+
+    [Fact]
     public void BackgroundUpdatesDefaultOffAndUseTransactionalPersistence()
     {
         Assert.False(new AppSettings().InstallUpdatesAutomatically);

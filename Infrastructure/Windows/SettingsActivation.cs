@@ -9,7 +9,9 @@ namespace WindowScatter;
 
 internal static class SettingsActivation
 {
+#if !RUST_HYBRID_UI
     private const byte Signal = 1;
+#endif
     private static readonly TimeSpan Timeout = TimeSpan.FromSeconds(5);
 
     internal static bool IsRequested(string[] args) => args is ["--settings"];
@@ -27,6 +29,9 @@ internal static class SettingsActivation
             PipeOptions.Asynchronous | PipeOptions.CurrentUserOnly, TokenImpersonationLevel.Identification);
         await pipe.ConnectAsync(timeout.Token).ConfigureAwait(false);
 
+#if RUST_HYBRID_UI
+        await Task.Run(() => RustSettingsActivation.Request(pipe.SafePipeHandle, timeout.Token)).ConfigureAwait(false);
+#else
         // Transfer only the foreground permission Windows granted this launch, if any.
         if (!GetNamedPipeServerProcessId(pipe.SafePipeHandle, out uint pid) || pid == 0)
             Trace.TraceWarning("Windows did not identify the running Amon View instance for foreground activation.");
@@ -37,6 +42,7 @@ internal static class SettingsActivation
         await pipe.WriteAsync(signal, timeout.Token).ConfigureAwait(false);
         await pipe.ReadExactlyAsync(signal, timeout.Token).ConfigureAwait(false);
         if (signal[0] != Signal) throw new IOException("Amon View did not acknowledge the Settings request.");
+#endif
     }
 
     internal static async Task ListenAsync(string name, Func<CancellationToken, Task> openSettings, CancellationToken stop)
@@ -53,6 +59,12 @@ internal static class SettingsActivation
                 request.CancelAfter(Timeout);
                 try
                 {
+#if RUST_HYBRID_UI
+                    if (!await Task.Run(() => RustSettingsActivation.Receive(pipe.SafePipeHandle, (uint)session, request.Token)).ConfigureAwait(false))
+                        continue;
+                    await openSettings(request.Token).ConfigureAwait(false);
+                    await Task.Run(() => RustSettingsActivation.Acknowledge(pipe.SafePipeHandle, request.Token)).ConfigureAwait(false);
+#else
                     if (!GetNamedPipeClientSessionId(pipe.SafePipeHandle, out uint clientSession) || clientSession != (uint)session)
                         continue;
 
@@ -64,17 +76,18 @@ internal static class SettingsActivation
                     await pipe.WriteAsync(signal, request.Token).ConfigureAwait(false);
                     // Keep the connection alive until the launcher has read the acknowledgment.
                     await pipe.ReadAsync(signal, request.Token).ConfigureAwait(false);
+#endif
                 }
                 catch (Exception error) when (!stop.IsCancellationRequested && (error is IOException or OperationCanceledException))
                 {
-                    Trace.TraceWarning($"Could not complete the Amon View Settings request: {error.Message}");
+                    Trace.TraceWarning($"Could not complete the Amon View Settings request: {Diagnostic(error, messageOnly: true)}");
                 }
             }
         }
         catch (OperationCanceledException) when (stop.IsCancellationRequested) { }
         catch (Exception error) when (error is IOException or UnauthorizedAccessException)
         {
-            Trace.TraceError($"Could not listen for Amon View Settings requests: {error}");
+            Trace.TraceError($"Could not listen for Amon View Settings requests: {Diagnostic(error)}");
         }
     }
 
@@ -84,6 +97,14 @@ internal static class SettingsActivation
         return process.SessionId;
     }
 
+    internal static string Diagnostic(Exception error, bool messageOnly = false)
+#if RUST_HYBRID_UI
+        => $"{error.GetType().Name} (0x{error.HResult:X8})";
+#else
+        => messageOnly ? error.Message : error.ToString();
+#endif
+
+#if !RUST_HYBRID_UI
     [DllImport("kernel32.dll")]
     private static extern bool GetNamedPipeClientSessionId(SafePipeHandle pipe, out uint sessionId);
 
@@ -92,4 +113,5 @@ internal static class SettingsActivation
 
     [DllImport("user32.dll")]
     private static extern bool AllowSetForegroundWindow(uint processId);
+#endif
 }
